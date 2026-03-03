@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+    <h2>日付を選択してください</h2>
+    <input type="date" id="dateInput">
+    <button onclick="checkDate()">決定</button>
+    <p id="result"></p>
+    <progress id="myBar" value="0" max="100" style="width: 100%; height: 20px;"></progress>
+    <script>
+        function checkDate() {
+    const dateVal = document.getElementById('dateInput').value;
+    if (!dateVal) return;
+
+    const selectedDate = new Date(dateVal);
+    const year = selectedDate.getFullYear();
+    const firstDayOfYear = new Date(year, 0, 1);
+
+    const dayOfYear = Math.floor((selectedDate - firstDayOfYear) / (1000 * 60 * 60 * 24)) + 1;
+    const daysInYear = ((year % 4 === 0 && year % 100 !== 0) || year % 400 === 0) ? 366 : 365;
+
+    const percent = (dayOfYear / daysInYear) * 100;
+    const progressBar = document.getElementById('myBar');
+    progressBar.value = percent; 
+
+    const progress = daysInYear / dayOfYear;
+    const display = document.getElementById('result');
+    display.innerHTML = `
+        今日はその年の <b>${dayOfYear}日目</b> です。<br>
+        1年を分母にすると <b>1 / ${progress.toFixed(1)}</b> 経過しました！<br>
+        進捗率: <b>${percent.toFixed(1)}%</b>
+    `;
+}
+    </script>
+</body>
+
+</html>
